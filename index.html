@@ -190,7 +190,7 @@ footer .mark{width:28px;height:28px;font-size:14px}
 <!-- ===== الأسعار: عدّليها من هون فقط ===== -->
 <script>
   const PRICES = {
-    glow:    { now: 5 },           // Glow Up 365
+    glow:    { now: 10 },           // Glow Up 365
     compass: { now: 25 },          // The Compass (شراء لمرة واحدة)
     bundle:  { now: 27, old: 30 }   // الباقة: Glow Up + The Compass
   };
@@ -383,7 +383,7 @@ footer .mark{width:28px;height:28px;font-size:14px}
   });
   document.querySelectorAll('[data-buy]').forEach(function (el) {
     var k = el.dataset.buy;
-    var msg = 'مرحبا، بدي أشتري ' + NAMES[k] + ' (' + PRICES[k].now + ' ' + CURRENCY + ')';
+    var msg = 'مرحبا، اريد شراء ' + NAMES[k] + ' (' + PRICES[k].now + ' ' + CURRENCY + ')';
     el.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(msg);
   });
 
