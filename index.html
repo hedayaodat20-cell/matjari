@@ -30,6 +30,21 @@ header{display:flex;align-items:center;justify-content:space-between;padding:22p
 .brand small{font-family:'Fraunces',serif;font-style:italic;font-weight:400;color:var(--soft);font-size:14px}
 .hlink{font-size:13px;font-weight:500;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
 
+/* country / currency selector */
+.header-actions{display:flex;align-items:center;gap:10px}
+.country-picker{position:relative;z-index:20}
+.country-trigger{display:flex;align-items:center;gap:9px;padding:6px 12px 6px 8px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:500 13px 'Readex Pro',sans-serif;cursor:pointer;box-shadow:inset 2px 2px 5px rgba(70,50,35,.08),inset -2px -2px 5px rgba(255,255,255,.85),0 3px 8px rgba(50,35,25,.04)}
+.flag-well{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#F0E9DC;box-shadow:inset 3px 3px 6px rgba(70,50,35,.16),inset -2px -2px 5px rgba(255,255,255,.9);font-size:19px;line-height:1;overflow:hidden}
+.country-chevron{font-size:10px;color:var(--soft)}
+.country-menu{position:absolute;top:calc(100% + 10px);right:0;width:230px;max-height:320px;overflow:auto;padding:8px;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 16px 38px rgba(42,36,33,.16);display:none}
+.country-menu.open{display:block;animation:up .16s ease}
+.country-option{width:100%;display:flex;align-items:center;gap:10px;padding:9px 10px;border:0;border-radius:12px;background:transparent;color:var(--ink);font:400 13px 'Readex Pro',sans-serif;text-align:right;cursor:pointer}
+.country-option:hover,.country-option[aria-checked="true"]{background:#F1EBDD}
+.country-option .flag-well{width:30px;height:30px;flex:none;font-size:17px}
+.currency-note{font-size:11px;color:var(--soft);text-align:center;margin-top:10px;min-height:16px}
+@media(max-width:520px){header{gap:8px}.brand{font-size:14px;gap:7px}.brand small{font-size:12px}.header-actions{gap:6px}.hlink{padding:8px 11px;font-size:12px}.country-trigger{gap:6px;padding:5px 9px 5px 6px;font-size:12px}.flag-well{width:30px;height:30px;font-size:17px}}
+
+
 /* hero */
 .hero{text-align:center;padding:44px 0 8px}
 .hero h1{font-weight:600;font-size:clamp(28px,7.6vw,52px);line-height:1.45;letter-spacing:-.01em}
@@ -187,21 +202,53 @@ footer .mark{width:28px;height:28px;font-size:14px}
 </head>
 <body>
 
-<!-- ===== الأسعار: عدّليها من هون فقط ===== -->
+<!-- الأسعار الأساسية بالدينار الأردني؛ يتم تحويلها تلقائيًا حسب بلد العميلة -->
 <script>
   const PRICES = {
     glow:    { now: 10 },           // Glow Up 365
-    compass: { now: 25 },          // The Compass (شراء لمرة واحدة)
-    bundle:  { now: 32, old: 35 }   // الباقة: Glow Up + The Compass
+    compass: { now: 25 },          // The Compass
+    bundle:  { now: 32, old: 35 }   // Glow Up + The Compass
   };
-  const CURRENCY = 'د.أ';
+  const BASE_CURRENCY = 'JOD';
   const WHATSAPP = '962776577846';
 </script>
 
 <div class="wrap">
 <header>
   <div class="brand"><span class="mark">H</span>متجري <small>Matjari</small></div>
-  <a class="hlink" href="#bundle">الباقة 🎁</a>
+  <div class="header-actions">
+    <div class="country-picker" id="countryPicker">
+      <button class="country-trigger" id="countryTrigger" type="button" aria-haspopup="listbox" aria-expanded="false">
+        <span class="flag-well" id="selectedFlag">🇯🇴</span>
+        <span id="selectedCountry">الأردن</span>
+        <span class="country-chevron">▼</span>
+      </button>
+      <div class="country-menu" id="countryMenu" role="listbox" aria-label="اختاري بلدك">
+        <button class="country-option" type="button" role="option" data-country="JO" aria-checked="true"><span class="flag-well">🇯🇴</span>الأردن</button>
+        <button class="country-option" type="button" role="option" data-country="SA"><span class="flag-well">🇸🇦</span>السعودية</button>
+        <button class="country-option" type="button" role="option" data-country="AE"><span class="flag-well">🇦🇪</span>الإمارات</button>
+        <button class="country-option" type="button" role="option" data-country="KW"><span class="flag-well">🇰🇼</span>الكويت</button>
+        <button class="country-option" type="button" role="option" data-country="QA"><span class="flag-well">🇶🇦</span>قطر</button>
+        <button class="country-option" type="button" role="option" data-country="BH"><span class="flag-well">🇧🇭</span>البحرين</button>
+        <button class="country-option" type="button" role="option" data-country="OM"><span class="flag-well">🇴🇲</span>عُمان</button>
+        <button class="country-option" type="button" role="option" data-country="EG"><span class="flag-well">🇪🇬</span>مصر</button>
+        <button class="country-option" type="button" role="option" data-country="TR"><span class="flag-well">🇹🇷</span>تركيا</button>
+        <button class="country-option" type="button" role="option" data-country="SY"><span class="flag-well">🇸🇾</span>سوريا</button>
+        <button class="country-option" type="button" role="option" data-country="DZ"><span class="flag-well">🇩🇿</span>الجزائر</button>
+        <button class="country-option" type="button" role="option" data-country="IQ"><span class="flag-well">🇮🇶</span>العراق</button>
+        <button class="country-option" type="button" role="option" data-country="LB"><span class="flag-well">🇱🇧</span>لبنان</button>
+        <button class="country-option" type="button" role="option" data-country="PS"><span class="flag-well">🇵🇸</span>فلسطين</button>
+        <button class="country-option" type="button" role="option" data-country="MA"><span class="flag-well">🇲🇦</span>المغرب</button>
+        <button class="country-option" type="button" role="option" data-country="TN"><span class="flag-well">🇹🇳</span>تونس</button>
+        <button class="country-option" type="button" role="option" data-country="US"><span class="flag-well">🇺🇸</span>الولايات المتحدة</button>
+        <button class="country-option" type="button" role="option" data-country="GB"><span class="flag-well">🇬🇧</span>المملكة المتحدة</button>
+        <button class="country-option" type="button" role="option" data-country="DE"><span class="flag-well">🇩🇪</span>ألمانيا</button>
+        <button class="country-option" type="button" role="option" data-country="FR"><span class="flag-well">🇫🇷</span>فرنسا</button>
+        <button class="country-option" type="button" role="option" data-country="CA"><span class="flag-well">🇨🇦</span>كندا</button>
+      </div>
+    </div>
+    <a class="hlink" href="#bundle">الباقة 🎁</a>
+  </div>
 </header>
 
 <main>
@@ -279,6 +326,7 @@ footer .mark{width:28px;height:28px;font-size:14px}
   </article>
 
 </section>
+<div class="currency-note" id="currencyNote" aria-live="polite">الأسعار بالدينار الأردني</div>
 
 <section class="bundle" id="bundle">
   <div class="pair" aria-hidden="true">
@@ -370,22 +418,125 @@ footer .mark{width:28px;height:28px;font-size:14px}
     var t = document.getElementById('t-' + el.dataset.screen);
     if (!t) return; var f = document.createElement('div'); f.className = 'fr'; f.appendChild(t.content.cloneNode(true)); el.appendChild(f);
   });
-  // الأسعار وروابط الواتساب
-  var num = function (n) { return Number(n).toLocaleString('en-US'); };
-  var fmt = function (n) { return num(n) + ' ' + CURRENCY; };
+  // اختيار البلد وتحويل الأسعار من الدينار الأردني إلى العملة المحلية
+  var COUNTRIES = {
+    JO:{name:'الأردن',flag:'🇯🇴',currency:'JOD'}, SA:{name:'السعودية',flag:'🇸🇦',currency:'SAR'},
+    AE:{name:'الإمارات',flag:'🇦🇪',currency:'AED'}, KW:{name:'الكويت',flag:'🇰🇼',currency:'KWD'},
+    QA:{name:'قطر',flag:'🇶🇦',currency:'QAR'}, BH:{name:'البحرين',flag:'🇧🇭',currency:'BHD'},
+    OM:{name:'عُمان',flag:'🇴🇲',currency:'OMR'}, EG:{name:'مصر',flag:'🇪🇬',currency:'EGP'},
+    TR:{name:'تركيا',flag:'🇹🇷',currency:'TRY'}, SY:{name:'سوريا',flag:'🇸🇾',currency:'SYP'},
+    DZ:{name:'الجزائر',flag:'🇩🇿',currency:'DZD'}, IQ:{name:'العراق',flag:'🇮🇶',currency:'IQD'},
+    LB:{name:'لبنان',flag:'🇱🇧',currency:'LBP'}, PS:{name:'فلسطين',flag:'🇵🇸',currency:'ILS'},
+    MA:{name:'المغرب',flag:'🇲🇦',currency:'MAD'}, TN:{name:'تونس',flag:'🇹🇳',currency:'TND'},
+    US:{name:'الولايات المتحدة',flag:'🇺🇸',currency:'USD'}, GB:{name:'المملكة المتحدة',flag:'🇬🇧',currency:'GBP'},
+    DE:{name:'ألمانيا',flag:'🇩🇪',currency:'EUR'}, FR:{name:'فرنسا',flag:'🇫🇷',currency:'EUR'},
+    CA:{name:'كندا',flag:'🇨🇦',currency:'CAD'}
+  };
+  var selectedCode = localStorage.getItem('matjari-country') || 'JO';
+  if (!COUNTRIES[selectedCode]) selectedCode = 'JO';
+  var rates = { JOD: 1 };
   var NAMES = { glow: 'Glow Up 365', compass: 'The Compass', bundle: 'باقة Glow Up + The Compass' };
-  document.querySelectorAll('[data-price]').forEach(function (el) {
-    var p = PRICES[el.dataset.price];
-    el.innerHTML = el.classList.contains('tag') ? fmt(p.now) : num(p.now) + ' <small>' + CURRENCY + '</small>';
+  var countryPicker = document.getElementById('countryPicker');
+  var countryTrigger = document.getElementById('countryTrigger');
+  var countryMenu = document.getElementById('countryMenu');
+  var currencyNote = document.getElementById('currencyNote');
+
+  function money(amount, currency) {
+    if (currency === 'JOD') return Number(amount).toLocaleString('en-US',{maximumFractionDigits:2}) + ' د.أ';
+    try { return new Intl.NumberFormat('en-US',{style:'currency',currency:currency}).format(amount); }
+    catch(e) { return Number(amount).toFixed(2) + ' ' + currency; }
+  }
+  function currentCountry(){ return COUNTRIES[selectedCode]; }
+  function converted(amount){
+    var c = currentCountry();
+    if (c.currency === 'JOD') return amount;
+    return rates[c.currency] ? amount * rates[c.currency] : null;
+  }
+  function updateCountryControl(){
+    var c = currentCountry();
+    document.getElementById('selectedFlag').textContent = c.flag;
+    document.getElementById('selectedCountry').textContent = c.name;
+    document.querySelectorAll('.country-option').forEach(function(btn){
+      btn.setAttribute('aria-checked', btn.dataset.country === selectedCode ? 'true' : 'false');
+    });
+  }
+  function updatePrices(){
+    var c = currentCountry();
+    document.querySelectorAll('[data-price]').forEach(function(el){
+      var p = PRICES[el.dataset.price];
+      var value = converted(p.now);
+      if (value === null) { el.textContent = 'جارٍ تحديث السعر…'; return; }
+      el.innerHTML = el.classList.contains('tag') ? money(value,c.currency) : money(value,c.currency);
+    });
+    document.querySelectorAll('[data-price-old]').forEach(function(el){
+      var p = PRICES[el.dataset.priceOld];
+      if (!p.old) { el.remove(); return; }
+      var value = converted(p.old);
+      el.textContent = value === null ? '—' : money(value,c.currency);
+    });
+    document.querySelectorAll('[data-buy]').forEach(function(el){
+      var k = el.dataset.buy;
+      var value = converted(PRICES[k].now);
+      var amountText = value === null ? 'يرجى تأكيد السعر' : money(value,c.currency);
+      var msg = 'مرحبًا، أرغب بشراء ' + NAMES[k] + ' من ' + c.name + '، والسعر الظاهر ' + amountText + '.';
+      el.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(msg);
+    });
+    if (c.currency === 'JOD') {
+      currencyNote.textContent = 'الأسعار بالدينار الأردني';
+    } else if (rates[c.currency]) {
+      currencyNote.textContent = 'الأسعار محوّلة إلى ' + c.currency + ' حسب سعر الصرف المتاح وقت الزيارة';
+    } else {
+      currencyNote.textContent = 'جارٍ جلب سعر الصرف…';
+    }
+  }
+  function chooseCountry(code){
+    if (!COUNTRIES[code]) return;
+    selectedCode = code;
+    localStorage.setItem('matjari-country', code);
+    countryMenu.classList.remove('open');
+    countryTrigger.setAttribute('aria-expanded','false');
+    updateCountryControl();
+    updatePrices();
+  }
+  countryTrigger.addEventListener('click',function(){
+    var isOpen = countryMenu.classList.toggle('open');
+    countryTrigger.setAttribute('aria-expanded',isOpen ? 'true' : 'false');
   });
-  document.querySelectorAll('[data-price-old]').forEach(function (el) {
-    var p = PRICES[el.dataset.priceOld]; if (p.old) el.textContent = fmt(p.old); else el.remove();
+  countryMenu.querySelectorAll('.country-option').forEach(function(btn){
+    btn.addEventListener('click',function(){ chooseCountry(btn.dataset.country); });
   });
-  document.querySelectorAll('[data-buy]').forEach(function (el) {
-    var k = el.dataset.buy;
-    var msg = 'مرحبا، اريد شراء ' + NAMES[k] + ' (' + PRICES[k].now + ' ' + CURRENCY + ')';
-    el.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(msg);
+  document.addEventListener('click',function(event){
+    if (!countryPicker.contains(event.target)) {
+      countryMenu.classList.remove('open');
+      countryTrigger.setAttribute('aria-expanded','false');
+    }
   });
+  updateCountryControl();
+  updatePrices();
+
+  // أسعار صرف مباشرة من الدينار الأردني؛ تُحفظ مؤقتًا لتسريع الزيارة التالية
+  fetch('https://open.er-api.com/v6/latest/JOD')
+    .then(function(response){ if(!response.ok) throw new Error('rate request failed'); return response.json(); })
+    .then(function(data){
+      if (data && data.result === 'success' && data.rates) {
+        rates = data.rates;
+        rates.JOD = 1;
+        try { localStorage.setItem('matjari-rates',JSON.stringify({time:Date.now(),rates:rates})); } catch(e) {}
+        updatePrices();
+      } else { throw new Error('invalid rates'); }
+    })
+    .catch(function(){
+      try {
+        var cached = JSON.parse(localStorage.getItem('matjari-rates') || 'null');
+        if (cached && cached.rates && Date.now()-cached.time < 24*60*60*1000) {
+          rates = cached.rates; rates.JOD = 1; updatePrices();
+        } else if (currentCountry().currency !== 'JOD') {
+          currencyNote.textContent = 'تعذّر تحديث سعر الصرف حاليًا؛ جرّبي مرة ثانية لاحقًا.';
+        }
+      } catch(e) {
+        if (currentCountry().currency !== 'JOD') currencyNote.textContent = 'تعذّر تحديث سعر الصرف حاليًا؛ جرّبي مرة ثانية لاحقًا.';
+      }
+    });
 
   // صفحات المنتجات
   function route(){ document.querySelectorAll('.sheet').forEach(function(s){ s.classList.toggle('on', location.hash==='#'+s.id); }); document.body.style.overflow = document.querySelector('.sheet.on') ? 'hidden' : ''; }
